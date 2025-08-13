@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA VI Style Website - Demo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .section-fullscreen {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        .text-overlay {
+            background: linear-gradient(
+                135deg,
+                rgba(0, 0, 0, 0.7) 0%,
+                rgba(0, 0, 0, 0.3) 100%
+            );
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-gta {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            border: none;
+            padding: 15px 30px;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-gta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-gta:hover::before {
+            left: 100%;
+        }
+
+        .character-card {
+            transition: all 0.5s ease;
+        }
+
+        .character-card:hover {
+            transform: scale(1.05);
+        }
+
+        .location-marker {
+            transition: all 0.3s ease;
+        }
+
+        .location-marker:hover {
+            transform: scale(1.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="section-fullscreen relative flex items-center justify-center">
+        <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-blue-900 to-purple-900"></div>
+        <div class="absolute inset-0 bg-black bg-opacity-40 z-10"></div>
+        
+        <div class="relative z-20 text-center text-white">
+            <h1 class="text-8xl md:text-9xl font-bold mb-6 tracking-wider">
+                GTA VI
+            </h1>
+            <p class="text-xl md:text-2xl font-light tracking-widest mb-8 opacity-90">
+                VICE CITY
+            </p>
+            <button class="btn-gta">
+                ASSISTIR TRAILER
+            </button>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+            <div class="w-6 h-10 border-2 border-white rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vice City Section -->
+    <section class="section-fullscreen relative flex items-center">
+        <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-orange-900 to-red-900"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent z-10"></div>
+        
+        <div class="relative z-20 container mx-auto px-8 lg:px-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h2 class="text-6xl md:text-7xl font-bold mb-8 leading-tight">
+                        VICE CITY
+                    </h2>
+                    
+                    <div class="space-y-6 text-lg md:text-xl leading-relaxed">
+                        <p>
+                            Uma cidade que nunca dorme, onde o luxo e o perigo se encontram nas sombras dos arranha-céus art déco.
+                        </p>
+                        <p>
+                            Explore as praias douradas de Vice Beach, navegue pelos canais de Downtown, e descubra os segredos escondidos nos becos de Little Havana.
+                        </p>
+                        <p>
+                            Uma metrópole inspirada na vibrante Miami dos anos 80, repleta de neon, música eletrônica e uma atmosfera que respira nostalgia e rebeldia.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-8">
+                    <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                        <div class="text-4xl font-bold text-yellow-400 mb-2">2.5x</div>
+                        <div class="text-sm text-gray-300">Maior que GTA V</div>
+                    </div>
+                    
+                    <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                        <div class="text-4xl font-bold text-yellow-400 mb-2">100+</div>
+                        <div class="text-sm text-gray-300">Missões únicas</div>
+                    </div>
+                    
+                    <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                        <div class="text-4xl font-bold text-yellow-400 mb-2">4K</div>
+                        <div class="text-sm text-gray-300">Resolução nativa</div>
+                    </div>
+                    
+                    <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                        <div class="text-4xl font-bold text-yellow-400 mb-2">60fps</div>
+                        <div class="text-sm text-gray-300">Performance</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section class="section-fullscreen relative flex items-center">
+        <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-green-900 to-blue-900"></div>
+        <div class="absolute inset-0 bg-black/60 z-10"></div>
+        
+        <div class="relative z-20 container mx-auto px-8 lg:px-16 text-center">
+            <h2 class="text-6xl md:text-7xl font-bold mb-16 text-white">
+                PERSONAGENS
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="character-card group relative overflow-hidden rounded-lg bg-white/10 backdrop-blur-sm border border-white/20">
+                    <div class="relative h-80 overflow-hidden bg-gradient-to-br from-pink-500 to-purple-600">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2 text-yellow-400">LUCIA</h3>
+                        <p class="text-sm text-gray-300 mb-3 uppercase tracking-wider">Protagonista</p>
+                        <p class="text-sm leading-relaxed text-gray-200">
+                            Uma jovem ambiciosa em busca de sua fortuna nas ruas de Vice City.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="character-card group relative overflow-hidden rounded-lg bg-white/10 backdrop-blur-sm border border-white/20">
+                    <div class="relative h-80 overflow-hidden bg-gradient-to-br from-blue-500 to-green-600">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2 text-yellow-400">JASON</h3>
+                        <p class="text-sm text-gray-300 mb-3 uppercase tracking-wider">Co-protagonista</p>
+                        <p class="text-sm leading-relaxed text-gray-200">
+                            Um ex-soldado com um passado misterioso e habilidades letais.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="character-card group relative overflow-hidden rounded-lg bg-white/10 backdrop-blur-sm border border-white/20">
+                    <div class="relative h-80 overflow-hidden bg-gradient-to-br from-red-500 to-orange-600">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2 text-yellow-400">TONY</h3>
+                        <p class="text-sm text-gray-300 mb-3 uppercase tracking-wider">Antagonista</p>
+                        <p class="text-sm leading-relaxed text-gray-200">
+                            O implacável chefe do crime organizado de Vice City.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="character-card group relative overflow-hidden rounded-lg bg-white/10 backdrop-blur-sm border border-white/20">
+                    <div class="relative h-80 overflow-hidden bg-gradient-to-br from-yellow-500 to-red-600">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6 text-white">
+                        <h3 class="text-2xl font-bold mb-2 text-yellow-400">MARIA</h3>
+                        <p class="text-sm text-gray-300 mb-3 uppercase tracking-wider">Aliada</p>
+                        <p class="text-sm leading-relaxed text-gray-200">
+                            Uma informante confiável com conexões em toda a cidade.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16">
+                <button class="btn-gta text-lg px-12 py-4">
+                    EXPLORAR HISTÓRIAS
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section-fullscreen relative flex items-center">
+        <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-blue-900 to-green-900"></div>
+        <div class="absolute inset-0 bg-black/50 z-10"></div>
+        
+        <div class="relative z-20 container mx-auto px-8 lg:px-16 text-center">
+            <h2 class="text-6xl md:text-7xl font-bold mb-16 text-white">
+                MAPA DO MUNDO
+            </h2>
+
+            <div class="relative w-full h-96 lg:h-[500px] mb-16">
+                <div class="w-full h-full bg-gradient-to-br from-blue-900/30 to-green-900/30 rounded-lg border border-white/20 backdrop-blur-sm">
+                    <div class="relative w-full h-full">
+                        <div class="location-marker absolute cursor-pointer" style="left: 20%; top: 70%;">
+                            <div class="w-4 h-4 bg-blue-500 rounded-full border-2 border-white shadow-lg"></div>
+                            <div class="absolute top-1/2 left-1/2 w-8 h-0.5 bg-white/50 transform -translate-y-1/2 translate-x-2"></div>
+                            <div class="absolute top-1/2 left-full ml-4 transform -translate-y-1/2 whitespace-nowrap">
+                                <h3 class="text-white font-bold text-lg mb-1">Vice Beach</h3>
+                            </div>
+                        </div>
+
+                        <div class="location-marker absolute cursor-pointer" style="left: 50%; top: 40%;">
+                            <div class="w-4 h-4 bg-red-500 rounded-full border-2 border-white shadow-lg"></div>
+                            <div class="absolute top-1/2 left-1/2 w-8 h-0.5 bg-white/50 transform -translate-y-1/2 translate-x-2"></div>
+                            <div class="absolute top-1/2 left-full ml-4 transform -translate-y-1/2 whitespace-nowrap">
+                                <h3 class="text-white font-bold text-lg mb-1">Downtown</h3>
+                            </div>
+                        </div>
+
+                        <div class="location-marker absolute cursor-pointer" style="left: 80%; top: 60%;">
+                            <div class="w-4 h-4 bg-yellow-500 rounded-full border-2 border-white shadow-lg"></div>
+                            <div class="absolute top-1/2 left-1/2 w-8 h-0.5 bg-white/50 transform -translate-y-1/2 translate-x-2"></div>
+                            <div class="absolute top-1/2 left-full ml-4 transform -translate-y-1/2 whitespace-nowrap">
+                                <h3 class="text-white font-bold text-lg mb-1">Little Havana</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute bottom-4 left-4 bg-black/70 backdrop-blur-sm rounded-lg p-4 text-white text-left">
+                    <h4 class="font-bold text-lg mb-2">VICE CITY</h4>
+                    <p class="text-sm text-gray-300">
+                        Uma cidade vasta e diversificada com mais de 100 locais únicos para explorar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                    <div class="text-4xl font-bold text-yellow-400 mb-2">100+</div>
+                    <div class="text-sm text-gray-300">Locais únicos</div>
+                </div>
+                
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                    <div class="text-4xl font-bold text-yellow-400 mb-2">24/7</div>
+                    <div class="text-sm text-gray-300">Vida noturna</div>
+                </div>
+                
+                <div class="text-center p-6 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+                    <div class="text-4xl font-bold text-yellow-400 mb-2">∞</div>
+                    <div class="text-sm text-gray-300">Possibilidades</div>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <button class="btn-gta text-lg px-12 py-4">
+                    EXPLORAR MUNDO
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section class="section-fullscreen relative flex items-center">
+        <div class="absolute inset-0 w-full h-full bg-gradient-to-br from-green-900 via-green-800 to-green-700"></div>
+        <div class="absolute inset-0 bg-black/30 z-10"></div>
+        
+        <div class="relative z-20 container mx-auto px-8 lg:px-16 text-center">
+            <h2 class="text-6xl md:text-7xl font-bold mb-16 text-white">
+                RAMOS
+            </h2>
+            
+            <p class="text-xl md:text-2xl text-green-100 mb-16 max-w-3xl mx-auto leading-relaxed">
+                Crescendo e se expandindo como a natureza selvagem de Vice City
+            </p>
+
+            <div class="relative w-full max-w-6xl h-96 mx-auto flex items-center justify-center mb-16">
+                <!-- Ramo central -->
+                <div class="branch absolute w-4 h-64 bg-gradient-to-t from-[#3E2723] via-[#654321] to-[#CD853F] rounded-full transform rotate-12 origin-bottom">
+                    <!-- Galhos laterais -->
+                    <div class="absolute top-1/4 left-0 w-3 h-20 bg-gradient-to-r from-[#654321] to-[#A0522D] rounded-full transform -rotate-45 origin-left"></div>
+                    <div class="absolute top-1/2 right-0 w-3 h-24 bg-gradient-to-l from-[#654321] to-[#A0522D] rounded-full transform rotate-45 origin-right"></div>
+                    <div class="absolute top-3/4 left-0 w-2 h-16 bg-gradient-to-r from-[#654321] to-[#A0522D] rounded-full transform -rotate-30 origin-left"></div>
+                </div>
+                
+                <!-- Ramo esquerdo -->
+                <div class="branch absolute left-1/4 w-3 h-48 bg-gradient-to-t from-[#3E2723] via-[#654321] to-[#CD853F] rounded-full transform -rotate-15 origin-bottom">
+                    <div class="absolute top-1/3 right-0 w-2 h-18 bg-gradient-to-l from-[#654321] to-[#A0522D] rounded-full transform rotate-60 origin-right"></div>
+                    <div class="absolute top-2/3 left-0 w-2 h-14 bg-gradient-to-r from-[#654321] to-[#A0522D] rounded-full transform -rotate-30 origin-left"></div>
+                </div>
+                
+                <!-- Ramo direito -->
+                <div class="branch absolute right-1/4 w-3 h-52 bg-gradient-to-t from-[#3E2723] via-[#654321] to-[#CD853F] rounded-full transform rotate-20 origin-bottom">
+                    <div class="absolute top-1/4 left-0 w-2 h-20 bg-gradient-to-l from-[#A0522D] to-[#CD853F] rounded-full transform -rotate-60 origin-left"></div>
+                    <div class="absolute top-1/2 right-0 w-2 h-16 bg-gradient-to-l from-[#654321] to-[#A0522D] rounded-full transform rotate-30 origin-right"></div>
+                </div>
+                
+                <!-- Ramos menores -->
+                <div class="branch absolute left-1/3 top-1/4 w-2 h-32 bg-gradient-to-t from-[#654321] to-[#A0522D] rounded-full transform -rotate-25 origin-bottom"></div>
+                <div class="branch absolute right-1/3 top-1/3 w-2 h-28 bg-gradient-to-t from-[#654321] to-[#A0522D] rounded-full transform rotate-35 origin-bottom"></div>
+                <div class="branch absolute left-1/2 top-1/2 w-2 h-24 bg-gradient-to-t from-[#654321] to-[#A0522D] rounded-full transform -rotate-10 origin-bottom"></div>
+                
+                <!-- Folhas decorativas -->
+                <div class="absolute top-1/4 left-1/4 w-6 h-6 bg-green-500 rounded-full opacity-60 transform rotate-45"></div>
+                <div class="absolute top-1/3 right-1/3 w-4 h-4 bg-green-400 rounded-full opacity-70 transform -rotate-30"></div>
+                <div class="absolute top-1/2 left-1/3 w-5 h-5 bg-green-600 rounded-full opacity-50 transform rotate-15"></div>
+                <div class="absolute top-2/3 right-1/4 w-3 h-3 bg-green-300 rounded-full opacity-80 transform -rotate-20"></div>
+            </div>
+            
+            <!-- Texto flutuante -->
+            <div class="absolute bottom-20 left-10 text-green-200 text-sm opacity-60 transform -rotate-12">
+                Crescimento Natural
+            </div>
+            <div class="absolute bottom-32 right-16 text-green-200 text-sm opacity-60 transform rotate-12">
+                Expansão Selvagem
+            </div>
+            <div class="absolute top-1/3 left-20 text-green-200 text-sm opacity-60 transform -rotate-45">
+                Vida Urbana
+            </div>
+        </div>
+        
+        <!-- Efeito de partículas flutuantes -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute w-1 h-1 bg-green-300 rounded-full opacity-30 animate-pulse" style="left: 20%; top: 30%; animation-delay: 0.5s; animation-duration: 3s;"></div>
+            <div class="absolute w-1 h-1 bg-green-300 rounded-full opacity-30 animate-pulse" style="left: 80%; top: 40%; animation-delay: 1s; animation-duration: 2.5s;"></div>
+            <div class="absolute w-1 h-1 bg-green-300 rounded-full opacity-30 animate-pulse" style="left: 60%; top: 70%; animation-delay: 1.5s; animation-duration: 3.5s;"></div>
+            <div class="absolute w-1 h-1 bg-green-300 rounded-full opacity-30 animate-pulse" style="left: 30%; top: 80%; animation-delay: 2s; animation-duration: 2s;"></div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="section-fullscreen relative flex items-center">
+        <div class="absolute inset-0 w-full h-full bg-gradient-to-b from-black/80 via-black/60 to-black/80"></div>
+        
+        <div class="relative z-20 container mx-auto px-8 lg:px-16 text-center">
+            <h2 class="text-6xl md:text-7xl font-bold mb-16 text-white">
+                A HISTÓRIA
+            </h2>
+
+            <div class="max-w-4xl mx-auto mb-16 space-y-8">
+                <div class="text-white text-lg md:text-xl leading-relaxed">
+                    <p class="mb-6">
+                        Em uma cidade onde o sonho americano se transforma em pesadelo, duas almas perdidas encontram seu destino nas ruas de Vice City.
+                    </p>
+                    
+                    <p class="mb-6">
+                        <span class="text-yellow-400 font-bold">Lucia</span>, uma jovem ambiciosa com um passado misterioso, e <span class="text-yellow-400 font-bold">Jason</span>, um ex-soldado em busca de redenção, formam uma parceria improvável que mudará para sempre o destino da cidade.
+                    </p>
+                    
+                    <p class="mb-6">
+                        Quando um golpe milionário dá errado, eles se veem presos em uma teia de traição, corrupção e violência que se estende dos becos de Little Havana até os corredores de poder de Downtown.
+                    </p>
+                    
+                    <p class="mb-6">
+                        Em um mundo onde todos têm um preço e ninguém é o que parece, eles devem aprender a confiar um no outro enquanto lutam para sobreviver em uma cidade que nunca dorme.
+                    </p>
+                    
+                    <p>
+                        <span class="text-yellow-400 font-bold">GTA VI</span> não é apenas um jogo - é uma experiência cinematográfica que redefine os limites do que é possível em um mundo aberto.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <h3 class="text-3xl md:text-4xl font-bold text-white mb-8">
+                    ESTÁ PRONTO PARA A AVENTURA?
+                </h3>
+                
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button class="btn-gta text-lg px-12 py-4 order-2 sm:order-1">
+                        PRÉ-VENDA AGORA
+                    </button>
+                    
+                    <button class="btn-gta bg-transparent border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black text-lg px-12 py-4 order-1 sm:order-2">
+                        ASSISTIR TRAILER
+                    </button>
+                </div>
+                
+                <p class="text-gray-400 mt-8 text-sm">
+                    Lançamento previsto para 2025
+                </p>
+            </div>
+
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center text-gray-500 text-sm">
+                <p>© 2025 Rockstar Games. Todos os direitos reservados.</p>
+                <p class="mt-2">Uma experiência de mundo aberto como você nunca viu antes.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Registrar o plugin ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Configuração global do ScrollTrigger
+        ScrollTrigger.config({
+            ignoreMobileResize: true,
+        });
+
+        // Animações simples para demonstração
+        gsap.fromTo("h1", 
+            { opacity: 0, scale: 0.5, y: 100 },
+            { opacity: 1, scale: 1, y: 0, duration: 1.5, ease: "power2.out" }
+        );
+
+        gsap.fromTo("h2", 
+            { opacity: 0, y: 100 },
+            { 
+                opacity: 1, 
+                y: 0, 
+                duration: 1, 
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: "h2",
+                    start: "top 80%",
+                    end: "top 20%",
+                    scrub: true
+                }
+            }
+        );
+
+        // Efeito parallax simples
+        gsap.utils.toArray(".section-fullscreen").forEach(section => {
+            gsap.to(section, {
+                y: -100,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+        });
+
+        // Animações de entrada para elementos
+        gsap.fromTo(".character-card", 
+            { opacity: 0, y: 50, scale: 0.8 },
+            { 
+                opacity: 1, 
+                y: 0, 
+                scale: 1, 
+                duration: 0.8, 
+                ease: "back.out(1.7)",
+                stagger: 0.2,
+                scrollTrigger: {
+                    trigger: ".character-card",
+                    start: "top 80%",
+                    end: "top 20%",
+                    scrub: true
+                }
+            }
+        );
+
+        // Animações para a seção de ramos
+        const branchesSection = document.querySelector('section:nth-of-type(5)'); // Seção de ramos
+        if (branchesSection) {
+            const branchesContainer = branchesSection.querySelector('#branches-container');
+            const branchElements = branchesSection.querySelectorAll('.branch');
+            
+            // Animação inicial do título e descrição
+            gsap.fromTo(branchesSection.querySelector('h2'), 
+                { opacity: 0, y: 100, scale: 0.8 },
+                { 
+                    opacity: 1, 
+                    y: 0, 
+                    scale: 1, 
+                    duration: 1, 
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: branchesSection,
+                        start: "top 80%",
+                        end: "top 20%",
+                        scrub: true
+                    }
+                }
+            );
+
+            gsap.fromTo(branchesSection.querySelector('p'), 
+                { opacity: 0, y: 50 },
+                { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 0.8, 
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: branchesSection,
+                        start: "top 80%",
+                        end: "top 20%",
+                        scrub: true
+                    }
+                }
+            );
+
+            // Animação de crescimento dos ramos
+            ScrollTrigger.create({
+                trigger: branchesSection,
+                start: "top center",
+                end: "bottom center",
+                scrub: true,
+                animation: gsap.timeline()
+                    .to(branchesContainer, {
+                        scale: 1.2,
+                        duration: 1,
+                        ease: "power2.out"
+                    })
+                    .to(branchesContainer, {
+                        scale: 1.5,
+                        duration: 1,
+                        ease: "power2.out"
+                    }, "+=0.5")
+            });
+
+            // Animação individual de cada ramo
+            branchElements.forEach((branch, index) => {
+                ScrollTrigger.create({
+                    trigger: branchesSection,
+                    start: `top+=${index * 100} center`,
+                    end: `bottom-=${(branchElements.length - index) * 100} center`,
+                    scrub: true,
+                    animation: gsap.timeline()
+                        .to(branch, {
+                            scale: 1.3,
+                            rotation: index % 2 === 0 ? 15 : -15,
+                            duration: 1,
+                            ease: "power2.out"
+                        })
+                        .to(branch, {
+                            scale: 1.8,
+                            rotation: index % 2 === 0 ? 25 : -25,
+                            duration: 1,
+                            ease: "power2.out"
+                        }, "+=0.3")
+                });
+            });
+        }
+    </script>
+</body>
+</html>
